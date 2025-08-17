@@ -26,14 +26,6 @@ const Header = ({ onSignIn, isAuthenticated, onSignOut, userEmail }: HeaderProps
           </div>
           
           <div className="flex items-center space-x-4">
-            <Button 
-              onClick={() => navigate("/admin")}
-              variant="outline"
-              className="border-blue-200 text-blue-800 hover:bg-blue-50"
-            >
-              <Settings className="w-4 h-4 mr-2" />
-              Admin
-            </Button>
             {isAuthenticated ? (
               <div className="flex items-center space-x-3">
                 <span className="text-sm text-gray-600">Welcome, {userEmail}</span>
