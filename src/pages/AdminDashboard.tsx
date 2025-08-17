@@ -153,7 +153,7 @@ const AdminDashboard = () => {
                   <TableCell>2024-01-15</TableCell>
                   <TableCell>2024-01-18</TableCell>
                   <TableCell>
-                    <Badge variant="default" className="bg-green-100 text-green-800">Paid</Badge>
+                    <Badge variant="default">Paid</Badge>
                   </TableCell>
                   <TableCell>$450</TableCell>
                 </TableRow>
@@ -163,7 +163,7 @@ const AdminDashboard = () => {
                   <TableCell>2024-01-16</TableCell>
                   <TableCell>2024-01-19</TableCell>
                   <TableCell>
-                    <Badge variant="secondary" className="bg-yellow-100 text-yellow-800">Pending</Badge>
+                    <Badge variant="secondary">Pending</Badge>
                   </TableCell>
                   <TableCell>$280</TableCell>
                 </TableRow>
@@ -173,7 +173,7 @@ const AdminDashboard = () => {
                   <TableCell>2024-01-17</TableCell>
                   <TableCell>2024-01-20</TableCell>
                   <TableCell>
-                    <Badge variant="default" className="bg-green-100 text-green-800">Paid</Badge>
+                    <Badge variant="default">Paid</Badge>
                   </TableCell>
                   <TableCell>$650</TableCell>
                 </TableRow>
@@ -203,7 +203,7 @@ const AdminDashboard = () => {
                   <TableCell>101</TableCell>
                   <TableCell>Standard Room</TableCell>
                   <TableCell>
-                    <Badge variant="default" className="bg-green-100 text-green-800">Available</Badge>
+                    <Badge variant="default">Available</Badge>
                   </TableCell>
                   <TableCell>$120</TableCell>
                   <TableCell>
@@ -214,7 +214,7 @@ const AdminDashboard = () => {
                   <TableCell>102</TableCell>
                   <TableCell>Deluxe Suite</TableCell>
                   <TableCell>
-                    <Badge variant="destructive" className="bg-red-100 text-red-800">Occupied</Badge>
+                    <Badge variant="destructive">Occupied</Badge>
                   </TableCell>
                   <TableCell>$180</TableCell>
                   <TableCell>
@@ -225,7 +225,7 @@ const AdminDashboard = () => {
                   <TableCell>103</TableCell>
                   <TableCell>Executive Suite</TableCell>
                   <TableCell>
-                    <Badge variant="default" className="bg-green-100 text-green-800">Available</Badge>
+                    <Badge variant="default">Available</Badge>
                   </TableCell>
                   <TableCell>$250</TableCell>
                   <TableCell>
