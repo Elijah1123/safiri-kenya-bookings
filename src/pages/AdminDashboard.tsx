@@ -165,7 +165,7 @@ const AdminDashboard = () => {
                   <TableCell>
                     <Badge variant="secondary">Pending</Badge>
                   </TableCell>
-                  <TableCell>KSH 34,000</TableCell>
+                  <TableCell>$280</TableCell>
                 </TableRow>
                 <TableRow>
                   <TableCell>mike.johnson@email.com</TableCell>
