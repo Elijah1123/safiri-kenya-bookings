@@ -5,7 +5,7 @@ from models import db
 
 admin_bp = Blueprint('admin', __name__)
 
-@admin_bp.route('/dashboard', methods=['GET'])
+@admin_bp.route( methods=['GET'])
 @login_required
 def dashboard():
     users = User.query.all()

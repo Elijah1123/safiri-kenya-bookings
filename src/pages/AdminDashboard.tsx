@@ -81,7 +81,7 @@ const AdminDashboard = () => {
           </Button>
         </div>
         
-        {/* Dashboard Stats */}
+        
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
           <Card>
             <CardContent className="p-6">
@@ -129,7 +129,7 @@ const AdminDashboard = () => {
           </Card>
         </div>
 
-        {/* Recent Bookings */}
+        
         <Card className="mb-8">
           <CardHeader>
             <CardTitle>Recent Bookings</CardTitle>
@@ -182,7 +182,7 @@ const AdminDashboard = () => {
           </CardContent>
         </Card>
 
-        {/* Room Management */}
+        
         <Card>
           <CardHeader>
             <CardTitle>Room Status</CardTitle>
