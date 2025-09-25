@@ -1,3 +1,10 @@
+import sys
+import os
+
+# Ensure the backend folder is in Python path
+sys.path.insert(0, os.path.abspath(os.path.dirname(__file__)))
+
+
 from flask import Flask, send_file
 from flask_cors import CORS
 from flask_migrate import Migrate
