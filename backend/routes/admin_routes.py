@@ -1,16 +1,13 @@
 from flask import Blueprint, jsonify
 from flask_login import login_required
 from models import User, Booking, Room, db
-
 admin_bp = Blueprint('admin', __name__)
-
 @admin_bp.route('/dashboard', methods=['GET'])  # ✅ Added route rule
 @login_required
 def dashboard():
     users = User.query.all()
     bookings = Booking.query.all()
     rooms = Room.query.all()
-
     user_data = [{'id': u.id, 'email': u.email} for u in users]
     booking_data = [
         {

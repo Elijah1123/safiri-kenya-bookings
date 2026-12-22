@@ -3,21 +3,15 @@ import os
 from logging.config import fileConfig
 from sqlalchemy import create_engine, pool
 from alembic import context
-
 # Add project root to sys.path
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')))
-
 from backend.models import db
 from backend.config import Config
-
 config = context.config
-
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)
-
 # Use SQLAlchemy metadata for autogenerate
 target_metadata = db.metadata
-
 def run_migrations_offline():
     url = Config.SQLALCHEMY_DATABASE_URI
     context.configure(
@@ -28,7 +22,6 @@ def run_migrations_offline():
     )
     with context.begin_transaction():
         context.run_migrations()
-
 def run_migrations_online():
     connectable = create_engine(
         Config.SQLALCHEMY_DATABASE_URI,
@@ -42,7 +35,6 @@ def run_migrations_online():
         )
         with context.begin_transaction():
             context.run_migrations()
-
 if context.is_offline_mode():
     run_migrations_offline()
 else:

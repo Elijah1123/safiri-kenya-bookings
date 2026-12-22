@@ -1,23 +1,15 @@
 from app import create_app  
 from models import db, User, Room, Booking
 from werkzeug.security import generate_password_hash
-
 app = create_app()
-
 def seed_data():
     with app.app_context():
-
         db.drop_all()
         db.create_all()
-
-       
         user1 = User(email="john@example.com", password=generate_password_hash("password123"))
         user2 = User(email="jane@example.com", password=generate_password_hash("securepass"))
-
         db.session.add_all([user1, user2])
         db.session.commit()
-
-      
         rooms = [
             Room(
                 name="Deluxe Ocean View Suite",
@@ -80,18 +72,13 @@ def seed_data():
                 available=True
             )
         ]
-
         db.session.add_all(rooms)
         db.session.commit()
-
         # Create sample bookings
         booking1 = Booking(user_id=user1.id, room_id=rooms[0].id, paid=True, check_in=30/6/2025, check_out=5/7/2025, guests=2)
         booking2 = Booking(user_id=user2.id, room_id=rooms[3].id, paid=False, check_in=30/6/2025, check_out=5/7/2025, guests=2)
-
         db.session.add_all([booking1, booking2])
         db.session.commit()
-
         print("✅ Database seeded successfully!")
-
 if __name__ == "__main__":
     seed_data()
