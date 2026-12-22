@@ -7,8 +7,6 @@ import { Separator } from '@/components/ui/separator';
 import { Badge } from '@/components/ui/badge';
 import { Calendar, Users, CreditCard } from 'lucide-react';
 import { toast } from 'sonner';
-
-
 interface BookingModalProps {
  isOpen: boolean;
  onClose: () => void;
@@ -24,8 +22,6 @@ interface BookingModalProps {
  guests: string;
  onConfirmBooking: (paymentMethod: string) => void;
 }
-
-
 const BookingModal = ({
  isOpen,
  onClose,
@@ -38,11 +34,7 @@ const BookingModal = ({
  const [paymentMethod, setPaymentMethod] = useState('mpesa');
  const [phoneNumber, setPhoneNumber] = useState('');
  const [isProcessing, setIsProcessing] = useState(false);
-
-
  if (!room) return null;
-
-
  const calculateNights = () => {
    if (!checkIn || !checkOut) return 1;
    const start = new Date(checkIn);
@@ -51,14 +43,10 @@ const BookingModal = ({
    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
    return diffDays || 1;
  };
-
-
  const nights = calculateNights();
  const subtotal = room.price * nights;
  const serviceFee = Math.round(subtotal * 0.1);
  const total = subtotal + serviceFee;
-
-
  const formatPhoneNumber = (value: string) => {
    const digits = value.replace(/\D/g, '');
    if (digits.startsWith('254')) return digits;
@@ -66,14 +54,10 @@ const BookingModal = ({
    if (digits.startsWith('7') && digits.length === 9) return '254' + digits;
    return digits;
  };
-
-
  const validatePhoneNumber = (phone: string) => {
    const kenyanMobileRegex = /^254[17]\d{8}$/;
    return kenyanMobileRegex.test(phone);
  };
-
-
  const handleBooking = async () => {
    if (paymentMethod === 'mpesa') {
      if (!phoneNumber) {
@@ -86,8 +70,6 @@ const BookingModal = ({
        return;
      }
    }
-
-
    setIsProcessing(true);
    try {
      const response = await fetch('https://safiri-kenya-bookings-1.onrender.com/api/bookings', {
@@ -105,18 +87,12 @@ const BookingModal = ({
          guests: guests
        })
      });
-
-
      const data = await response.json();
-
-
      if (!response.ok) {
        toast.error(data.error || 'Booking failed. Please try again.');
        setIsProcessing(false);
        return;
      }
-
-
      toast.success('🎉 Booking confirmed!');
      onConfirmBooking(paymentMethod);
      onClose();
@@ -127,8 +103,6 @@ const BookingModal = ({
      setIsProcessing(false);
    }
  };
-
-
  return (
    <Dialog open={isOpen} onOpenChange={onClose}>
      <DialogContent className="sm:max-w-lg max-h-[90vh] overflow-y-auto">
@@ -137,8 +111,6 @@ const BookingModal = ({
            Complete Your Booking
          </DialogTitle>
        </DialogHeader>
-
-
        <div className="space-y-6">
          {/* Room Info */}
          <div className="flex space-x-4">
@@ -159,8 +131,6 @@ const BookingModal = ({
              </div>
            </div>
          </div>
-
-
          {/* Booking Summary */}
          <div className="bg-gray-50 p-4 rounded-lg space-y-3">
            <div className="flex items-center justify-between">
@@ -185,8 +155,6 @@ const BookingModal = ({
              <span className="font-medium">{guests} guest(s)</span>
            </div>
          </div>
-
-
          {/* Price Details */}
          <div className="space-y-3">
            <h4 className="font-semibold">Price Breakdown</h4>
@@ -206,13 +174,9 @@ const BookingModal = ({
              </div>
            </div>
          </div>
-
-
          {/* Payment Section */}
          <div className="space-y-4">
            <h4 className="font-semibold">Payment Method</h4>
-
-
            <div className="space-y-3">
              <div
                className={`p-4 border rounded-lg cursor-pointer transition-colors ${
@@ -235,8 +199,6 @@ const BookingModal = ({
                  </Badge>
                </div>
              </div>
-
-
              <div
                className={`p-4 border rounded-lg cursor-pointer transition-colors ${
                  paymentMethod === 'card' ? 'border-blue-500 bg-blue-50' : 'border-gray-200'
@@ -252,8 +214,6 @@ const BookingModal = ({
                </div>
              </div>
            </div>
-
-
            {paymentMethod === 'mpesa' && (
              <div>
                <Label htmlFor="phone">M-Pesa Phone Number</Label>
@@ -271,8 +231,6 @@ const BookingModal = ({
              </div>
            )}
          </div>
-
-
          {/* Buttons */}
          <div className="flex space-x-3">
            <Button variant="outline" onClick={onClose} className="flex-1" disabled={isProcessing}>
@@ -294,8 +252,6 @@ const BookingModal = ({
    </Dialog>
  );
 };
-
-
 export default BookingModal;
 
 

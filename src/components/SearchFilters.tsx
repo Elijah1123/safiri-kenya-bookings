@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -6,7 +5,6 @@ import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Card } from '@/components/ui/card';
 import { Search, Calendar, Users } from 'lucide-react';
-
 interface SearchFiltersProps {
   checkIn: string;
   checkOut: string;
@@ -18,7 +16,6 @@ interface SearchFiltersProps {
   onRoomTypeChange: (type: string) => void;
   onSearch: () => void;
 }
-
 const SearchFilters = ({
   checkIn,
   checkOut,
@@ -46,7 +43,6 @@ const SearchFilters = ({
             />
           </div>
         </div>
-        
         <div>
           <Label htmlFor="checkout" className="text-sm font-medium text-gray-700">Check-out</Label>
           <div className="relative">
@@ -60,7 +56,6 @@ const SearchFilters = ({
             />
           </div>
         </div>
-        
         <div>
           <Label htmlFor="guests" className="text-sm font-medium text-gray-700">Guests</Label>
           <div className="relative">
@@ -79,7 +74,6 @@ const SearchFilters = ({
             </Select>
           </div>
         </div>
-        
         <div>
           <Label htmlFor="roomtype" className="text-sm font-medium text-gray-700">Room Type</Label>
           <Select value={roomType} onValueChange={onRoomTypeChange}>
@@ -95,7 +89,6 @@ const SearchFilters = ({
             </SelectContent>
           </Select>
         </div>
-        
         <Button 
           onClick={onSearch} 
           className="bg-gradient-to-r from-yellow-500 to-yellow-600 hover:from-yellow-600 hover:to-yellow-700 text-white"
@@ -107,5 +100,4 @@ const SearchFilters = ({
     </Card>
   );
 };
-
 export default SearchFilters;

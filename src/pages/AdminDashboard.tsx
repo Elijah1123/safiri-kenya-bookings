@@ -7,14 +7,12 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
 import { ArrowLeft, Users, Calendar, BedDouble, DollarSign } from "lucide-react";
-
 const AdminDashboard = () => {
   const navigate = useNavigate();
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
-
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
     if (email === "elijahmzalendo659@gmail.com" && password === "mzalendo196gmail") {
@@ -24,7 +22,6 @@ const AdminDashboard = () => {
       setError("Invalid credentials");
     }
   };
-
   if (!isAuthenticated) {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center p-6">
@@ -66,7 +63,6 @@ const AdminDashboard = () => {
       </div>
     );
   }
-
   return (
     <div className="min-h-screen bg-background p-6">
       <div className="max-w-7xl mx-auto">
@@ -80,8 +76,6 @@ const AdminDashboard = () => {
             Back to Home
           </Button>
         </div>
-        
-        
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
           <Card>
             <CardContent className="p-6">
@@ -128,8 +122,6 @@ const AdminDashboard = () => {
             </CardContent>
           </Card>
         </div>
-
-        
         <Card className="mb-8">
           <CardHeader>
             <CardTitle>Recent Bookings</CardTitle>
@@ -181,8 +173,6 @@ const AdminDashboard = () => {
             </Table>
           </CardContent>
         </Card>
-
-        
         <Card>
           <CardHeader>
             <CardTitle>Room Status</CardTitle>
@@ -240,5 +230,4 @@ const AdminDashboard = () => {
     </div>
   );
 };
-
 export default AdminDashboard;

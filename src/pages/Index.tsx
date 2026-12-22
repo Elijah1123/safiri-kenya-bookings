@@ -6,23 +6,19 @@ import AuthModal from '@/components/AuthModal';
 import SearchFilters from '@/components/SearchFilters';
 import RoomCard from '@/components/RoomCard';
 import BookingModal from '@/components/BookingModal';
-
 const Index = () => {
   // Authentication state
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [userEmail, setUserEmail] = useState('');
   const [showAuthModal, setShowAuthModal] = useState(false);
-
   // Search state
   const [checkIn, setCheckIn] = useState('');
   const [checkOut, setCheckOut] = useState('');
   const [guests, setGuests] = useState('2');
   const [roomType, setRoomType] = useState('all');
-
   // Booking state
   const [showBookingModal, setShowBookingModal] = useState(false);
   const [selectedRoom, setSelectedRoom] = useState<any>(null);
-
   // Sample room data with proper images
   const rooms = [
     {
@@ -88,63 +84,52 @@ const Index = () => {
       type: 'suite'
     }
   ];
-
   const handleAuthenticate = (email: string) => {
     setIsAuthenticated(true);
     setUserEmail(email);
     toast.success('Successfully signed in!');
   };
-
   const handleSignOut = () => {
     setIsAuthenticated(false);
     setUserEmail('');
     toast.success('Successfully signed out!');
   };
-
   const handleSearch = () => {
     if (!checkIn || !checkOut) {
       toast.error('Please select check-in and check-out dates');
       return;
     }
-    
     if (new Date(checkIn) >= new Date(checkOut)) {
       toast.error('Check-out date must be after check-in date');
       return;
     }
-
     toast.success('Searching for available rooms...');
   };
-
   const handleBookRoom = (roomId: string) => {
     if (!isAuthenticated) {
       setShowAuthModal(true);
       toast.error('Please sign in to book a room');
       return;
     }
-
     if (!checkIn || !checkOut) {
       toast.error('Please select check-in and check-out dates first');
       return;
     }
-
     const room = rooms.find(r => r.id === roomId);
     if (room) {
       setSelectedRoom(room);
       setShowBookingModal(true);
     }
   };
-
   const handleConfirmBooking = (paymentMethod: string) => {
     if (paymentMethod === 'mpesa') {
       // Simulate M-Pesa payment process
       toast.loading('Initiating M-Pesa payment...', { id: 'mpesa-payment' });
-      
       setTimeout(() => {
         toast.success('M-Pesa payment request sent to your phone! Please complete the transaction.', { 
           id: 'mpesa-payment',
           duration: 5000 
         });
-        
         // Simulate payment completion after a few seconds
         setTimeout(() => {
           toast.success('Payment confirmed! Your booking is complete.', { duration: 5000 });
@@ -158,12 +143,10 @@ const Index = () => {
       setSelectedRoom(null);
     }
   };
-
   const filteredRooms = rooms.filter(room => {
     if (roomType !== 'all' && room.type !== roomType) return false;
     return true;
   });
-
   return (
     <div className="min-h-screen bg-gray-50">
       <Header 
@@ -172,7 +155,6 @@ const Index = () => {
         onSignOut={handleSignOut}
         userEmail={userEmail}
       />
-
       {/* Hero Section */}
       <section className="relative h-96 bg-gradient-to-r from-blue-900 via-blue-800 to-blue-700 flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 bg-black opacity-20"></div>
@@ -184,7 +166,6 @@ const Index = () => {
             Experience luxury and comfort in the heart of Kenya. Book your dream room today.
           </p>
         </div>
-        
         {/* Search Filters */}
         <div className="absolute -bottom-12 left-1/2 transform -translate-x-1/2 w-full max-w-6xl px-4 z-20">
           <SearchFilters
@@ -200,7 +181,6 @@ const Index = () => {
           />
         </div>
       </section>
-
       {/* Rooms Section */}
       <section className="container mx-auto px-4 py-20">
         <div className="text-center mb-12">
@@ -212,7 +192,6 @@ const Index = () => {
             the ultimate comfort and luxury experience.
           </p>
         </div>
-
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {filteredRooms.map((room) => (
             <RoomCard
@@ -229,7 +208,6 @@ const Index = () => {
             />
           ))}
         </div>
-
         {filteredRooms.length === 0 && (
           <div className="text-center py-12">
             <p className="text-gray-600 text-lg">
@@ -238,7 +216,6 @@ const Index = () => {
           </div>
         )}
       </section>
-
       {/* Features Section */}
       <section className="bg-white py-16">
         <div className="container mx-auto px-4">
@@ -247,7 +224,6 @@ const Index = () => {
               Why Choose LuxuryStay?
             </h2>
           </div>
-          
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div className="text-center">
               <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
@@ -258,7 +234,6 @@ const Index = () => {
                 Simple and secure booking process with instant confirmation.
               </p>
             </div>
-            
             <div className="text-center">
               <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
                 <CreditCard className="w-8 h-8 text-green-800" />
@@ -268,7 +243,6 @@ const Index = () => {
                 Pay conveniently with M-Pesa or international cards.
               </p>
             </div>
-            
             <div className="text-center">
               <div className="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-4">
                 <Users className="w-8 h-8 text-yellow-800" />
@@ -281,14 +255,12 @@ const Index = () => {
           </div>
         </div>
       </section>
-
       {/* Modals */}
       <AuthModal
         isOpen={showAuthModal}
         onClose={() => setShowAuthModal(false)}
         onAuthenticate={handleAuthenticate}
       />
-
       <BookingModal
         isOpen={showBookingModal}
         onClose={() => setShowBookingModal(false)}
@@ -301,5 +273,4 @@ const Index = () => {
     </div>
   );
 };
-
 export default Index;

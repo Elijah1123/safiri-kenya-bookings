@@ -1,10 +1,8 @@
-
 import React from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Users, Calendar } from 'lucide-react';
-
 interface RoomCardProps {
   id: string;
   name: string;
@@ -16,7 +14,6 @@ interface RoomCardProps {
   available: boolean;
   onBook: (roomId: string) => void;
 }
-
 const RoomCard = ({
   id,
   name,
@@ -47,7 +44,6 @@ const RoomCard = ({
           </Badge>
         )}
       </div>
-      
       <CardContent className="p-6">
         <div className="space-y-4">
           <div>
@@ -57,7 +53,6 @@ const RoomCard = ({
               <span className="text-sm">Up to {guests} guests</span>
             </div>
           </div>
-          
           <div className="flex flex-wrap gap-2">
             {amenities.slice(0, 3).map((amenity, index) => (
               <Badge key={index} variant="secondary" className="text-xs">
@@ -70,7 +65,6 @@ const RoomCard = ({
               </Badge>
             )}
           </div>
-          
           <div className="flex items-center justify-between">
             <div className="flex items-baseline space-x-2">
               <span className="text-2xl font-bold text-blue-800">
@@ -83,7 +77,6 @@ const RoomCard = ({
               )}
               <span className="text-sm text-gray-600">/night</span>
             </div>
-            
             <Button
               onClick={() => onBook(id)}
               disabled={!available}
@@ -98,5 +91,4 @@ const RoomCard = ({
     </Card>
   );
 };
-
 export default RoomCard;

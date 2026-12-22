@@ -14,22 +14,18 @@ import {
   TabsList,
   TabsTrigger,
 } from '@/components/ui/tabs';
-
 interface AuthModalProps {
   isOpen: boolean;
   onClose: () => void;
   onAuthenticate: (email: string) => void;
 }
-
 const AuthModal = ({ isOpen, onClose, onAuthenticate }: AuthModalProps) => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [error, setError] = useState('');
   const [activeTab, setActiveTab] = useState<'signin' | 'signup'>('signin');
-
   const apiUrl = 'https://safiri-kenya-bookings-1.onrender.com'; // Flask server base URL
-
   const handleSignIn = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
@@ -40,7 +36,6 @@ const AuthModal = ({ isOpen, onClose, onAuthenticate }: AuthModalProps) => {
         credentials: 'include',
         body: JSON.stringify({ email, password }),
       });
-
       const data = await response.json();
       if (response.ok) {
         onAuthenticate(email);
@@ -53,16 +48,13 @@ const AuthModal = ({ isOpen, onClose, onAuthenticate }: AuthModalProps) => {
       setError('Server error. Please try again later.');
     }
   };
-
   const handleSignUp = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
-
     if (password !== confirmPassword) {
       setError('Passwords do not match');
       return;
     }
-
     try {
       const response = await fetch(`${apiUrl}/api/auth/signup`, {
         method: 'POST',
@@ -70,7 +62,6 @@ const AuthModal = ({ isOpen, onClose, onAuthenticate }: AuthModalProps) => {
         credentials: 'include',
         body: JSON.stringify({ email, password }),
       });
-
       const data = await response.json();
       if (response.ok) {
         onAuthenticate(email);
@@ -83,7 +74,6 @@ const AuthModal = ({ isOpen, onClose, onAuthenticate }: AuthModalProps) => {
       setError('Server error. Please try again later.');
     }
   };
-
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="sm:max-w-md">
@@ -92,15 +82,12 @@ const AuthModal = ({ isOpen, onClose, onAuthenticate }: AuthModalProps) => {
             Welcome to LuxuryStay
           </DialogTitle>
         </DialogHeader>
-
         {error && <p className="text-red-500 text-center">{error}</p>}
-
         <Tabs value={activeTab} onValueChange={(val) => setActiveTab(val as 'signin' | 'signup')} className="w-full">
           <TabsList className="grid w-full grid-cols-2">
             <TabsTrigger value="signin">Sign In</TabsTrigger>
             <TabsTrigger value="signup">Sign Up</TabsTrigger>
           </TabsList>
-
           <TabsContent value="signin">
             <form onSubmit={handleSignIn} className="space-y-4 mt-4">
               <div>
@@ -130,7 +117,6 @@ const AuthModal = ({ isOpen, onClose, onAuthenticate }: AuthModalProps) => {
               </Button>
             </form>
           </TabsContent>
-
           <TabsContent value="signup">
             <form onSubmit={handleSignUp} className="space-y-4 mt-4">
               <div>
@@ -176,5 +162,4 @@ const AuthModal = ({ isOpen, onClose, onAuthenticate }: AuthModalProps) => {
     </Dialog>
   );
 };
-
 export default AuthModal;
